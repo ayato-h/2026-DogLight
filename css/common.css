@@ -282,8 +282,6 @@ textarea {
     font-size: 11px;
 }
 
-/* アラーム設定ボタン */
-
 .alarm-button {
     min-height: 55px;
     display: flex;
@@ -381,6 +379,7 @@ textarea {
     height: 0;
 }
 
+/* トグルの背景 */
 .toggle-slider {
     position: absolute;
     inset: 0;
@@ -388,8 +387,14 @@ textarea {
     background: #c9bdb0;
     border-radius: 30px;
     transition: 0.3s;
+
+    /* 外側の陰影 */
+    box-shadow:
+        3px 3px 6px #dcd2c6,
+        -3px -3px 6px #ffffff;
 }
 
+/* 丸いボタン */
 .toggle-slider::before {
     content: "";
     position: absolute;
@@ -400,6 +405,11 @@ textarea {
     background: white;
     border-radius: 50%;
     transition: 0.3s;
+
+    /* 丸い部分にも立体感 */
+    box-shadow:
+        2px 2px 4px rgba(118, 88, 63, 0.2),
+        -1px -1px 3px rgba(255, 255, 255, 0.8);
 }
 
 .alarm-toggle input:checked+.toggle-slider {
@@ -421,10 +431,11 @@ textarea {
 
 /* ボイス選択 */
 
+/* ボイス選択 */
 .voice-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
 }
 
 .voice-options label {
@@ -441,23 +452,41 @@ textarea {
     justify-content: center;
 
     width: 75px;
-    /* 幅を固定 */
     height: 32px;
 
-    border: 1px solid var(--brown-light);
+    /* border: 1.5px solid var(--brown); */
     border-radius: 20px;
+
     color: var(--brown);
     background: var(--surface);
+
     font-size: 12px;
-    transition: 0.2s;
+
+    /* 未選択：凹む */
+    box-shadow:
+        inset 3px 3px 5px #e1d8ce,
+        inset -2px -2px 5px #ffffff;
+
+    transition: all 0.2s ease;
 }
 
-.voice-options input:checked+span {
+/* 選択中：浮き出る */
+.voice-options input:checked + span {
     background: var(--brown);
     border-color: var(--brown);
     color: white;
+
+    box-shadow:
+        3px 3px 6px #d5c8ba,
+        -3px -3px 6px #ffffff;
 }
 
+/* 押したとき */
+.voice-options label:active span {
+    box-shadow:
+        inset 3px 3px 6px #dcd2c6,
+        inset -3px -3px 6px #ffffff;
+}
 .alarm-button:hover {
     background: var(--brown-light);
 }
@@ -566,7 +595,6 @@ textarea {
     font-size: 13px;
 }
 
-/* 小さいスマホ */
 
 @media (max-width: 350px) {
     .screen--home {
@@ -580,7 +608,6 @@ textarea {
 }
 
 
-/* スマホ以外の画面 */
 @media (min-width: 700px) {
     body {
         padding: 28px 0;
@@ -593,7 +620,6 @@ textarea {
     }
 }
 
-/* 小さいスマホ */
 @media (max-width: 350px) {
     .screen {
         padding-inline: 17px;
