@@ -5,7 +5,6 @@
 
 Daylight（日光・日の光）を連想させる名前。  
 愛犬の声で朝が明るくなるというコンセプト。
-ringing
 
 <!-- ### Doggether (Dog ＋ Together)
 意味：いつでも愛犬と一緒。
