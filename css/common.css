@@ -1,8 +1,8 @@
+
 :root {
     /* カラー設定 */
     --canvas: #f8f4ee;
     --surface: #fffdf9;
-    --surface-cool: #edf5fb;
 
     /* ブランドカラー */
     --navy: #0e3b5d;
@@ -24,12 +24,14 @@
     --max-width: 430px;
 }
 
-/* 全要素のサイズ計算 */
+/* =========================
+   基本設定
+========================= */
+
 * {
     box-sizing: border-box;
 }
 
-/* ページ全体 */
 html {
     background: #e8e3dc;
 }
@@ -38,6 +40,7 @@ body {
     margin: 0;
     color: var(--text);
     background: #e8e3dc;
+
     font-family:
         -apple-system,
         BlinkMacSystemFont,
@@ -57,13 +60,11 @@ p {
     color: var(--text);
 }
 
-/* リンク */
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* 入力・ボタンのフォント */
 button,
 input,
 select,
@@ -71,7 +72,10 @@ textarea {
     font: inherit;
 }
 
-/* スマホ画面の外枠 */
+/* =========================
+   アプリ共通レイアウト
+========================= */
+
 .app-shell {
     width: min(100%, var(--max-width));
     min-height: 100vh;
@@ -80,17 +84,21 @@ textarea {
     background: var(--canvas);
 }
 
-/* 通常画面 */
 .screen {
+    min-height: 100vh;
     min-height: 100svh;
     padding: 30px 22px 58px;
 }
 
-/* 認証画面（ログイン・登録など） */
+/* 認証画面 */
 .screen--auth {
     display: grid;
     align-content: center;
 }
+
+/* =========================
+   時計
+========================= */
 
 .clock {
     text-align: center;
@@ -110,164 +118,83 @@ textarea {
     font-size: 14px;
 }
 
+/* =========================
+   ホーム画面
+========================= */
 
 /* =========================
    ホーム画面
 ========================= */
 
 .screen--home {
-    padding: 28px 22px 35px;
+    min-height: 100svh;
+    padding: 0;
+
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    background: #f8f4ee;
+
+    background: var(--canvas);
 }
 
-/* ヘッダー */
-
-.home-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--brown);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.logo-icon {
-    font-size: 23px;
-}
-
-.settings-button {
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 4px 4px 9px #e8dfd4,
-        -4px -4px 9px #ffffff;
-    font-size: 19px;
-}
-
-/* 時計 */
-
-.home-clock {
-    text-align: center;
-    padding-top: 8px;
-}
-
-.greeting {
-    margin: 0 0 5px;
-    color: var(--brown-light);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 4px;
-}
-
-.home-clock h1 {
-    margin: 0;
-    font-size: clamp(58px, 15vw, 76px);
-    letter-spacing: 2px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-#current-date {
-    margin: 4px 0 0;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.morning-message {
-    margin: 14px 0 0;
-    color: var(--brown);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* 愛犬の写真 */
-
-/* 愛犬の写真 */
-
-.dog-section {
-    width: calc(100% + 44px);
-    margin: -28px -22px 0;
-    text-align: center;
-}
-
-.dog-photo {
+/* 上部：犬の写真 */
+.home-visual {
     width: 100%;
-    height: 250px;
+    height: 55svh;
+    min-height: 350px;
+    flex-shrink: 0;
 
-    overflow: hidden;
+    background-image: url("../images/back-image.png");
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+
+    /* 波型の境界 */
+    clip-path: path("M 0 0 H 430 V 330 Q 350 350 280 330 Q 180 300 100 335 Q 40 355 0 330 Z");
+}
+
+/* 下部：ベージュエリア */
+.home-bottom {
     position: relative;
-    border-radius: 0 0 50% 50% / 0 0 12% 12%;
-    background: var(--brown-soft);
+    flex-shrink: 0;
 
+    padding: 10px 22px 115px;
+    margin-top: -120px;
+
+    background: var(--canvas);
+    border-radius: 30px 30px 0 0;
 }
 
-.dog-photo img {
-    width: 100%;
-    height: 100%;
 
-    /* 写真いっぱいに犬を表示 */
-    object-fit: cover;
-    object-position: center 30%;
 
-    display: block;
-}
+/* =========================
+   アラームカード
+========================= */
 
-.dog-section h2 {
-    margin: 15px 0 5px;
-    font-size: 19px;
-}
-
-.dog-section p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* アラームカード */
-
+/* アラームカードを下揃え */
 .alarm-card {
+    margin-top: auto;
+
     padding: 20px;
     border-radius: 22px;
+
     background: #efe5d8;
-    box-shadow: 5px 5px 12px #e5dacc,
+
+    box-shadow:
+        5px 5px 12px #e5dacc,
         -5px -5px 12px #ffffff;
 }
 
-.alarm-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--brown);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.alarm-status {
-    padding: 5px 12px;
-    border-radius: 20px;
-    background: #dce8d6;
-    color: #64805c;
-    font-size: 11px;
-}
+/* アラーム情報 */
 
 .alarm-info {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     margin: 12px 0 18px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--line);
 }
 
 .alarm-info strong {
@@ -277,40 +204,52 @@ textarea {
     font-variant-numeric: tabular-nums;
 }
 
-.alarm-info span {
+/* アラーム詳細 */
+
+.alarm-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.alarm-detail strong {
+    color: var(--brown);
+    font-size: 37px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.alarm-detail span {
     color: var(--muted);
     font-size: 11px;
 }
 
-.alarm-button {
-    min-height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-radius: 16px;
-    background: var(--brown);
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.2s;
-}
+/* アラーム内容 */
 
+.alarm-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
 
 /* アラーム追加ボタン */
 
 .alarm-add-button {
     width: 42px;
     height: 42px;
+
     margin: 0 auto 15px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     border: none;
     border-radius: 50%;
+
     background: var(--surface);
     color: var(--brown);
+
     font-size: 25px;
     font-weight: 400;
 
@@ -331,107 +270,10 @@ textarea {
     transform: scale(0.95);
 }
 
-/* 追加されたアラーム */
+/* =========================
+   ボイス選択
+========================= */
 
-
-/* アラーム情報 */
-
-.alarm-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 12px 0 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-}
-
-.alarm-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.alarm-detail strong {
-    color: var(--brown);
-    font-size: 37px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.alarm-detail span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* トグル */
-
-.alarm-toggle {
-    position: relative;
-    display: inline-block;
-    width: 48px;
-    height: 27px;
-    flex-shrink: 0;
-}
-
-.alarm-toggle input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-/* トグルの背景 */
-.toggle-slider {
-    position: absolute;
-    inset: 0;
-    cursor: pointer;
-    background: #c9bdb0;
-    border-radius: 30px;
-    transition: 0.3s;
-
-    /* 外側の陰影 */
-    box-shadow:
-        3px 3px 6px #dcd2c6,
-        -3px -3px 6px #ffffff;
-}
-
-/* 丸いボタン */
-.toggle-slider::before {
-    content: "";
-    position: absolute;
-    width: 21px;
-    height: 21px;
-    left: 3px;
-    bottom: 3px;
-    background: white;
-    border-radius: 50%;
-    transition: 0.3s;
-
-    /* 丸い部分にも立体感 */
-    box-shadow:
-        2px 2px 4px rgba(118, 88, 63, 0.2),
-        -1px -1px 3px rgba(255, 255, 255, 0.8);
-}
-
-.alarm-toggle input:checked+.toggle-slider {
-    background: #829b75;
-}
-
-.alarm-toggle input:checked+.toggle-slider::before {
-    transform: translateX(21px);
-}
-
-/* アラーム情報 */
-
-.alarm-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    /* 時刻とボイス選択の間隔 */
-}
-
-/* ボイス選択 */
-
-/* ボイス選択 */
 .voice-options {
     display: flex;
     flex-wrap: wrap;
@@ -447,14 +289,13 @@ textarea {
 }
 
 .voice-options span {
+    width: 75px;
+    height: 32px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: 75px;
-    height: 32px;
-
-    /* border: 1.5px solid var(--brown); */
     border-radius: 20px;
 
     color: var(--brown);
@@ -462,7 +303,7 @@ textarea {
 
     font-size: 12px;
 
-    /* 未選択：凹む */
+    /* 未選択 */
     box-shadow:
         inset 3px 3px 5px #e1d8ce,
         inset -2px -2px 5px #ffffff;
@@ -470,7 +311,8 @@ textarea {
     transition: all 0.2s ease;
 }
 
-/* 選択中：浮き出る */
+/* 選択中 */
+
 .voice-options input:checked + span {
     background: var(--brown);
     border-color: var(--brown);
@@ -481,134 +323,218 @@ textarea {
         -3px -3px 6px #ffffff;
 }
 
-/* 押したとき */
+/* タップ時 */
+
 .voice-options label:active span {
     box-shadow:
         inset 3px 3px 6px #dcd2c6,
         inset -3px -3px 6px #ffffff;
 }
-.alarm-button:hover {
-    background: var(--brown-light);
-}
 
-.home-menu {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-}
+/* =========================
+   アラーム ON / OFF
+========================= */
 
-.menu-card {
+.alarm-toggle {
     position: relative;
-    min-height: 155px;
-    padding: 17px 12px;
+
+    display: inline-block;
+
+    width: 48px;
+    height: 27px;
+
+    flex-shrink: 0;
+}
+
+.alarm-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* トグル背景 */
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+
+    cursor: pointer;
+
+    background: #c9bdb0;
+    border-radius: 30px;
+
+    transition: 0.3s;
+
+    box-shadow:
+        3px 3px 6px #dcd2c6,
+        -3px -3px 6px #ffffff;
+}
+
+/* 丸いボタン */
+
+.toggle-slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 21px;
+    height: 21px;
+
+    left: 3px;
+    bottom: 3px;
+
+    background: white;
+    border-radius: 50%;
+
+    transition: 0.3s;
+
+    box-shadow:
+        2px 2px 4px rgba(118, 88, 63, 0.2),
+        -1px -1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* ON */
+
+.alarm-toggle input:checked + .toggle-slider {
+    background: #829b75;
+}
+
+.alarm-toggle input:checked + .toggle-slider::before {
+    transform: translateX(21px);
+}
+
+/* =========================
+   下部ナビゲーション
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(390px, calc(100% - 40px));
+    height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: #efe5d8;
+    border: 1px solid rgba(229, 217, 204, 0.8);
+    border-radius: 40px;
+
+    box-shadow:
+        5px 5px 12px #dfd4c7,
+        -5px -5px 12px #ffffff;
+
+    z-index: 100;
+}
+
+/* 各メニュー */
+.nav-item {
+    flex: 1;
+    height: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    border-radius: 24px;
-    background: var(--surface);
-    box-shadow:
-        5px 5px 12px #e8dfd4,
-        -5px -5px 12px #ffffff;
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-    overflow: hidden;
-}
+    gap: 4px;
 
-.menu-card:hover {
-    transform: translateY(-4px);
-}
-
-/* アイコンの背景 */
-
-.menu-icon-wrap {
-    position: relative;
-    width: 65px;
-    height: 65px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--brown-soft);
-    box-shadow:
-        inset 2px 2px 5px rgba(165, 138, 112, 0.12),
-        3px 3px 7px rgba(118, 88, 63, 0.08);
-}
-
-/* メインアイコン */
-
-.menu-icon {
-    color: var(--brown);
-    font-size: 34px;
-    line-height: 1;
-}
-
-.menu-icon svg {
-    width: 34px;
-    height: 34px;
-}
-
-/* アイコンの小さな装飾 */
-
-.menu-decoration {
-    position: absolute;
-    top: -3px;
-    right: -5px;
-    width: 23px;
-    height: 23px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #fffdf9;
     color: var(--brown-light);
-    font-size: 13px;
-    box-shadow: 2px 2px 5px rgba(118, 88, 63, 0.12);
+    text-decoration: none;
+
+    transition: 0.2s;
 }
 
-/* メニューの文字 */
+.nav-item:first-child {
+    transform: translateX(10px);
+}
 
-.menu-text {
+.nav-item:last-child {
+    transform: translateX(-10px);
+}
+
+/* アイコン */
+.nav-icon {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+
+    height: 29px;
+    font-size: 27px;
 }
 
-.menu-title {
+
+/* 中央ホーム */
+.nav-item--home {
+    position: relative;
+}
+
+.home-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--brown);
+    color: white;
+
+    box-shadow:
+        3px 3px 7px #d5c8ba,
+        -3px -3px 7px #ffffff;
+
+    transition: 0.2s;
+}
+
+/* ホームのラベル */
+.nav-item--home .nav-label {
     color: var(--brown);
-    font-size: 13px;
-    font-weight: 700;
 }
 
-.menu-description {
-    color: var(--muted);
-    font-size: 10px;
+/* 選択中 */
+.nav-item.active:not(.nav-item--home) {
+    color: var(--brown);
 }
 
-/* 右上の矢印 */
-.menu-arrow {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    color: var(--brown-light);
-    font-size: 13px;
+.nav-item.active:not(.nav-item--home) .nav-label {
+    color: var(--brown);
 }
 
+/* タップ時 */
+.nav-item:active {
+    transform: scale(0.92);
+}
+/* =========================
+   レスポンシブ
+========================= */
+
+/* 小さいスマホ */
 
 @media (max-width: 350px) {
-    .screen--home {
+
+    .home-bottom {
         padding-inline: 17px;
-        gap: 20px;
     }
 
     .alarm-info strong {
         font-size: 31px;
     }
+
+    .voice-options {
+        gap: 8px;
+    }
 }
 
+/* PC・タブレット */
 
 @media (min-width: 700px) {
+
     body {
         padding: 28px 0;
     }
@@ -616,12 +542,12 @@ textarea {
     .app-shell {
         overflow: hidden;
         border-radius: 30px;
-        box-shadow: 0 16px 38px rgba(25, 39, 68, .12);
-    }
-}
 
-@media (max-width: 350px) {
-    .screen {
-        padding-inline: 17px;
+        box-shadow:
+            0 16px 38px rgba(25, 39, 68, 0.12);
+    }
+
+    .bottom-nav {
+        width: min(350px, calc(100% - 40px));
     }
 }

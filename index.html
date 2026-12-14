@@ -11,90 +11,112 @@
 
 <body>
     <div class="app-shell">
-        <main id="main-content" class="screen screen--home">
-            <section class="dog-section">
-                <div class="dog-photo">
-                    <img src="images/image.png" alt="なごみとるり">
-                </div>
-            </section>
-            <section class="alarm-card">
-                <div id="alarm-list">
-                    <div class="alarm-info">
-                        <div class="alarm-content">
-                            <strong>05:00</strong>
-                            <div class="voice-options">
-                                <label>
-                                    <input type="checkbox" checked>
-                                    <span>るり</span>
-                                </label>
-                                <label>
-                                    <input type="checkbox" checked>
-                                    <span>なごみ</span>
-                                </label>
-                            </div>
-                        </div>
-                        <label class="alarm-toggle">
-                            <input type="checkbox" checked>
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-                    <div class="alarm-info">
-                        <div class="alarm-content">
-                            <strong>05:30</strong>
-                            <div class="voice-options">
-                                <label>
-                                    <input type="checkbox" checked>
-                                    <span>るり</span>
-                                </label>
-                                <label>
-                                    <input type="checkbox">
-                                    <span>なごみ</span>
-                                </label>
-                            </div>
-                        </div>
-                        <label class="alarm-toggle">
-                            <input type="checkbox">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-                </div>
-                <button type="button" id="add-alarm" class="alarm-add-button">＋</button>
-            </section>
 
-            <section class="home-menu">
-                <a href="pages/album.html" class="menu-card menu-card--album">
-                    <div class="menu-icon-wrap">
-                        <span class="menu-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-journal-album" viewBox="0 0 16 16">
-                                <path
-                                    d="M5.5 4a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zm1 7a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z" />
-                                <path
-                                    d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2" />
-                                <path
-                                    d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z" />
-                            </svg>
-                        </span>
+        <main id="main-content" class="screen screen--home">
+
+            <!-- 上部：犬の写真 -->
+            <section class="home-visual"></section>
+
+            <!-- 下部：ベージュエリア -->
+            <div class="home-bottom">
+
+                <!-- アラームカード -->
+                <section class="alarm-card">
+
+                    <div id="alarm-list">
+
+                        <div class="alarm-info">
+                            <div class="alarm-content">
+                                <strong>05:00</strong>
+
+                                <div class="voice-options">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        <span>るり</span>
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        <span>なごみ</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <label class="alarm-toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="alarm-info">
+                            <div class="alarm-content">
+                                <strong>05:30</strong>
+
+                                <div class="voice-options">
+                                    <label>
+                                        <input type="checkbox" checked>
+                                        <span>るり</span>
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox">
+                                        <span>なごみ</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <label class="alarm-toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
                     </div>
-                    <div class="menu-text">
-                        <span class="menu-title">アルバム</span>
-                    </div>
-                    <span class="menu-arrow">↗</span>
+
+                    <button type="button" id="add-alarm" class="alarm-add-button">＋</button>
+
+                </section>
+
+            </div>
+
+            <!-- 下部ナビバー -->
+            <nav class="bottom-nav">
+
+                <a href="pages/album.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor"
+                            class="bi bi-journal-album" viewBox="0 0 16 16">
+                            <path
+                                d="M5.5 4a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zm1 7a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z" />
+                            <path
+                                d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2" />
+                            <path
+                                d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z" />
+                        </svg>
+                    </span>
                 </a>
-                <a href="pages/voice.html" class="menu-card menu-card--voice">
-                    <div class="menu-icon-wrap">
-                        <span class="menu-icon">♫</span>
-                    </div>
-                    <div class="menu-text">
-                        <span class="menu-title">ボイス</span>
-                    </div>
-                    <span class="menu-arrow">↗</span>
+                <a href="index.html" class="nav-item nav-item--home active">
+                    <span class="home-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M8.354 1.146a.5.5 0 0 0-.708 0l-6.5 6.5a.5.5 0 1 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.146.147a.5.5 0 0 0 .708-.708l-6.5-6.5zM13 7.207V13.5a.5.5 0 0 1-.5.5H10V10H6v4H3.5a.5.5 0 0 1-.5-.5V7.207l5-5 5 5z" />
+                        </svg>
+                    </span>
                 </a>
-            </section>
+                <a href="pages/voice.html" class="nav-item">
+                    <span class="nav-icon">♫</span>
+                </a>
+
+            </nav>
+
         </main>
+
     </div>
+
     <script src="js/clock.js"></script>
     <script src="js/alarm-list.js"></script>
+
 </body>
 
 </html>
