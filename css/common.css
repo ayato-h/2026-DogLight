@@ -156,10 +156,7 @@ textarea {
 .home-bottom {
     position: relative;
     flex: 1;
-
-    margin-top: -1px;
     padding: 25px 22px 115px;
-
     background: var(--canvas);
 }
 
