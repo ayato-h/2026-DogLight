@@ -122,10 +122,6 @@ textarea {
    ホーム画面
 ========================= */
 
-/* =========================
-   ホーム画面
-========================= */
-
 .screen--home {
     min-height: 100svh;
     padding: 0;
@@ -192,7 +188,7 @@ textarea {
 
 .alarm-info strong {
     color: var(--brown);
-    font-size: 37px;
+    font-size: 50px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -264,65 +260,55 @@ textarea {
 }
 
 /* =========================
-   ボイス選択
+   肉球型ボイス選択
 ========================= */
 
 .voice-options {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 15px;
 }
 
-.voice-options label {
+.paw-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
     cursor: pointer;
 }
 
-.voice-options input {
+/* チェックボックス非表示 */
+.paw-toggle input {
     display: none;
 }
 
-.voice-options span {
-    width: 75px;
-    height: 32px;
+/* 肉球画像 */
+.paw-toggle img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    transition: 0.2s;
+}
 
-    border-radius: 20px;
+/* ON */
+.paw-toggle input:checked + img {
+    opacity: 1;
+}
 
+/* OFF */
+.paw-toggle input:not(:checked) + img {
+    opacity: 0.3;
+    filter: grayscale(1);
+}
+
+/* 名前 */
+.paw-toggle span {
     color: var(--brown);
-    background: var(--surface);
-
     font-size: 12px;
-
-    /* 未選択 */
-    box-shadow:
-        inset 3px 3px 5px #e1d8ce,
-        inset -2px -2px 5px #ffffff;
-
-    transition: all 0.2s ease;
+    font-weight: 600;
 }
 
-/* 選択中 */
-
-.voice-options input:checked + span {
-    background: var(--brown);
-    border-color: var(--brown);
-    color: white;
-
-    box-shadow:
-        3px 3px 6px #d5c8ba,
-        -3px -3px 6px #ffffff;
-}
-
-/* タップ時 */
-
-.voice-options label:active span {
-    box-shadow:
-        inset 3px 3px 6px #dcd2c6,
-        inset -3px -3px 6px #ffffff;
-}
 
 /* =========================
    アラーム ON / OFF
@@ -413,13 +399,10 @@ textarea {
     align-items: center;
     justify-content: space-around;
 
-    background: #efe5d8;
-    border: 1px solid rgba(229, 217, 204, 0.8);
+    background: var(--brown-light);
+    /* border: 2px solid var(--canvas); */
     border-radius: 40px;
 
-    box-shadow:
-        5px 5px 12px #dfd4c7,
-        -5px -5px 12px #ffffff;
 
     z-index: 100;
 }
@@ -435,18 +418,10 @@ textarea {
     justify-content: center;
     gap: 4px;
 
-    color: var(--brown-light);
+    color: white; /* 白色に変更 */
     text-decoration: none;
 
     transition: 0.2s;
-}
-
-.nav-item:first-child {
-    transform: translateX(10px);
-}
-
-.nav-item:last-child {
-    transform: translateX(-10px);
 }
 
 /* アイコン */
@@ -457,8 +432,9 @@ textarea {
 
     height: 29px;
     font-size: 27px;
-}
 
+    color: white;
+}
 
 /* 中央ホーム */
 .nav-item--home {
@@ -478,32 +454,30 @@ textarea {
     background: var(--brown);
     color: white;
 
-    box-shadow:
-        3px 3px 7px #d5c8ba,
-        -3px -3px 7px #ffffff;
+    /* 影のエフェクトを削除 */
+    box-shadow: none;
 
-    transition: 0.2s;
+    transition: none;
 }
 
 /* ホームのラベル */
 .nav-item--home .nav-label {
-    color: var(--brown);
+    color: white;
 }
 
 /* 選択中 */
 .nav-item.active:not(.nav-item--home) {
-    color: var(--brown);
+    color: white;
 }
 
 .nav-item.active:not(.nav-item--home) .nav-label {
-    color: var(--brown);
+    color: white;
 }
 
-/* タップ時 */
+/* タップ時の拡大エフェクトを削除 */
 .nav-item:active {
-    transform: scale(0.92);
-}
-/* =========================
+    transform: none;
+}/* =========================
    レスポンシブ
 ========================= */
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="icon" href="images/icon.png" type="image/png">
     <link rel="stylesheet" href="css/common.css">
 </head>
+
 <body>
     <div class="app-shell">
         <main id="main-content" class="screen screen--home">
@@ -18,14 +20,19 @@
                             <div class="alarm-content">
                                 <strong>05:00</strong>
                                 <div class="voice-options">
-                                    <label>
+
+                                    <label class="paw-toggle">
                                         <input type="checkbox" checked>
-                                        <span>るり</span>
-                                    </label>
-                                    <label>
-                                        <input type="checkbox" checked>
+                                        <img src="images/paws.png" alt="">
                                         <span>なごみ</span>
                                     </label>
+
+                                    <label class="paw-toggle">
+                                        <input type="checkbox" checked>
+                                        <img src="images/paws.png" alt="">
+                                        <span>るり</span>
+                                    </label>
+
                                 </div>
                             </div>
                             <label class="alarm-toggle">
@@ -59,7 +66,8 @@
             <nav class="bottom-nav">
                 <a href="pages/album.html" class="nav-item">
                     <span class="nav-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" class="bi bi-journal-album" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor"
+                            class="bi bi-journal-album" viewBox="0 0 16 16">
                             <path
                                 d="M5.5 4a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zm1 7a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z" />
                             <path
@@ -88,4 +96,5 @@
     <script src="js/clock.js"></script>
     <script src="js/alarm-list.js"></script>
 </body>
+
 </html>
