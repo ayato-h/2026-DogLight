@@ -383,7 +383,7 @@ textarea {
 }
 
 /* =========================
-   下部ナビゲーション
+   フローティングナビゲーション
 ========================= */
 
 .bottom-nav {
@@ -392,92 +392,86 @@ textarea {
     left: 50%;
     transform: translateX(-50%);
 
-    width: min(390px, calc(100% - 40px));
-    height: 66px;
+    width: min(360px, calc(100% - 54px));
+    height: 56px;
 
     display: flex;
     align-items: center;
     justify-content: space-around;
 
-    background: var(--brown-light);
-    /* border: 2px solid var(--canvas); */
-    border-radius: 40px;
+    background: rgba(255, 253, 249, 0.97);
 
+    border: 1px solid rgba(229, 217, 204, 0.8);
+    border-radius: 32px;
+
+    box-shadow:
+        0 4px 15px rgba(118, 88, 63, 0.11),
+        0 1px 3px rgba(118, 88, 63, 0.04);
 
     z-index: 100;
 }
-
 /* 各メニュー */
+
 .nav-item {
+    position: relative;
+
     flex: 1;
     height: 100%;
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
 
-    color: white; /* 白色に変更 */
+    color: var(--brown);
     text-decoration: none;
 
     transition: 0.2s;
 }
 
 /* アイコン */
-.nav-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    height: 29px;
-    font-size: 27px;
+.nav-item img {
+    width: 22px;
+    height: 22px;
 
-    color: white;
-}
+    object-fit: contain;
 
-/* 中央ホーム */
-.nav-item--home {
-    position: relative;
-}
+    filter: brightness(0) saturate(100%)
+            invert(37%) sepia(15%)
+            saturate(1000%) hue-rotate(344deg);
 
-.home-icon {
-    width: 48px;
-    height: 48px;
+    opacity: 0.55;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: var(--brown);
-    color: white;
-
-    /* 影のエフェクトを削除 */
-    box-shadow: none;
-
-    transition: none;
-}
-
-/* ホームのラベル */
-.nav-item--home .nav-label {
-    color: white;
+    transition: 0.2s;
 }
 
 /* 選択中 */
-.nav-item.active:not(.nav-item--home) {
-    color: white;
+
+.nav-item.active img {
+    opacity: 1;
 }
 
-.nav-item.active:not(.nav-item--home) .nav-label {
-    color: white;
+/* 選択中の目印 */
+
+.nav-item.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 5px;
+
+    width: 13px;
+    height: 2px;
+
+    border-radius: 10px;
+    background: var(--brown);
 }
 
-/* タップ時の拡大エフェクトを削除 */
+/* タップ */
+
 .nav-item:active {
-    transform: none;
-}/* =========================
+    transform: scale(0.95);
+}
+/* =========================
    レスポンシブ
 ========================= */
 
