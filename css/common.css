@@ -278,11 +278,13 @@ textarea {
 }
 
 /* チェックボックス非表示 */
+
 .paw-toggle input {
     display: none;
 }
 
 /* 肉球画像 */
+
 .paw-toggle img {
     width: 28px;
     height: 28px;
@@ -291,24 +293,37 @@ textarea {
     transition: 0.2s;
 }
 
-/* ON */
-.paw-toggle input:checked + img {
-    opacity: 1;
+/* 名前 */
+
+.paw-toggle span {
+    color: var(--brown-light);
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.2s;
 }
 
-/* OFF */
+/* OFF：画像と文字を薄く */
+
 .paw-toggle input:not(:checked) + img {
     opacity: 0.3;
     filter: grayscale(1);
 }
 
-/* 名前 */
-.paw-toggle span {
-    color: var(--brown);
-    font-size: 12px;
-    font-weight: 600;
+.paw-toggle input:not(:checked) ~ span {
+    opacity: 0.35;
 }
 
+/* ON：画像と文字を濃く */
+
+.paw-toggle input:checked + img {
+    opacity: 1;
+    filter: none;
+}
+
+.paw-toggle input:checked ~ span {
+    opacity: 1;
+}
 
 /* =========================
    アラーム ON / OFF
