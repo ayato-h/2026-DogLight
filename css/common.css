@@ -443,6 +443,9 @@ textarea {
     transition: 0.2s;
 }
 
+.nav-item.active {
+    background: transparent;
+}
 /* アイコン */
 
 .nav-item img {
@@ -468,19 +471,19 @@ textarea {
 
 /* 選択中の目印 */
 
-.nav-item.active::after {
+.nav-item.active::before {
     content: "";
 
     position: absolute;
-    bottom: 5px;
 
-    width: 13px;
-    height: 2px;
+    width: 65%;
+    height: 42px;
 
-    border-radius: 10px;
-    background: var(--brown);
+    background: var(--brown-soft);
+    border-radius: 25px;
+
+    z-index: -1;
 }
-
 /* タップ */
 
 .nav-item:active {
